@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIT Mauritius Annual Day 2026 • KALEIDOSCOPE: L'Éclat de Maurice</title>
+  <meta name="description" content="Official 3D interactive celebration experience for VIT Mauritius Annual Day 2026. Explore the 3D oceanic campus stage, customize your holographic pass, and discover the gala lineup." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Color Scheme Meta & FOUC Prevention Script (Modern Web Guidance) -->
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const stored = localStorage.getItem("color-scheme");
+      if (stored) {
+        document.querySelector('meta[name="color-scheme"]').content = stored;
+        document.documentElement.setAttribute('data-theme-mode', stored);
+      }
+    } catch (e) {}
+  </script>
+
+  <script type="module" crossorigin src="/assets/index-C2XpfhhS.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B2XXmd6l.css">
+</head>
+<body data-theme="cyber">
+  <!-- 3D Canvas Background -->
+  <div id="webgl-container" aria-hidden="true"></div>
+
+  <!-- Live Zone Floating HUD Pill -->
+  <div id="zone-live-pill" class="zone-live-pill" role="status" aria-live="polite"></div>
+
+  <!-- Global Navigation Header -->
+  <header class="site-header" role="banner">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo" aria-label="VIT Mauritius Annual Day Home">
+        <div class="brand-crest">
+          <img src="/vit-mauritius-logo.jpg" alt="VIT Mauritius Official Logo" class="brand-logo-img" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">VIT MAURITIUS</span>
+          <span class="brand-sub">ANNUAL DAY 2026</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
+        <a href="#hero" class="nav-link active" data-nav="hero">Horizon</a>
+        <a href="#odyssey" class="nav-link" data-nav="about">Odyssey</a>
+        <a href="#campus-block-section" class="nav-link" data-nav="campus">3D Campus</a>
+        <a href="#spectacle" class="nav-link" data-nav="events">Spectacle</a>
+        <a href="#schedule" class="nav-link" data-nav="schedule">Timeline</a>
+        <a href="#awards" class="nav-link" data-nav="awards">Laureates</a>
+        <a href="#zones" class="nav-link" data-nav="zones">Island Map</a>
+        <a href="#pass-studio" class="nav-link nav-highlight" data-nav="pass">3D Pass</a>
+      </nav>
+
+      <!-- Action Cluster -->
+      <div class="header-actions">
+        <!-- Dark / Light Mode Toggle Button -->
+        <button id="btn-darkmode-toggle" class="btn-icon" title="Toggle Dark / Light Mode" aria-label="Toggle Dark / Light Mode">
+          <span id="darkmode-icon" class="btn-emoji">🌙</span>
+        </button>
+
+        <!-- Fireworks Quick Trigger -->
+        <button id="btn-firework" class="btn-icon" title="Launch Fireworks in 3D Sky" aria-label="Launch 3D Fireworks">
+          <span class="btn-emoji">🎆</span>
+        </button>
+
+        <!-- Theme Picker Dropdown / Toggle -->
+        <div class="theme-switch-wrapper">
+          <button id="btn-theme-toggle" class="btn-icon" title="Switch Atmospheric Lighting" aria-label="Change 3D Theme">
+            <span class="btn-emoji">🎨</span>
+          </button>
+          <div id="theme-menu" class="theme-dropdown hidden" role="menu">
+            <button class="theme-option" data-theme-id="cyber" role="menuitem">
+              <span class="swatch cyber"></span> Cyber Neon Gala
+            </button>
+            <button class="theme-option" data-theme-id="tropical" role="menuitem">
+              <span class="swatch tropical"></span> Tropical Sunset
+            </button>
+            <button class="theme-option" data-theme-id="solar" role="menuitem">
+              <span class="swatch solar"></span> Azure Lagoon
+            </button>
+          </div>
+        </div>
+
+        <!-- Sound Engine Toggle -->
+        <button id="btn-sound" class="btn-icon" title="Toggle Ambient Ocean & Synthesizer Sound" aria-label="Toggle Sound">
+          <span id="sound-icon" class="btn-emoji">🔇</span>
+          <div class="sound-bars">
+            <span></span><span></span><span></span>
+          </div>
+        </button>
+
+        <!-- Pause / Motion Toggle (WCAG 2.2.2 & Modern Web Guidance compliance) -->
+        <button id="btn-motion" class="btn-icon" title="Pause or Resume 3D Motion" aria-label="Pause 3D Motion">
+          <span id="motion-icon" class="btn-emoji">⏸️</span>
+        </button>
+
+        <!-- CTA Pass -->
+        <a href="#pass-studio" class="btn-cta-nav">Get Pass</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Click Sky Hint Overlay -->
+  <div class="sky-hint" id="sky-hint">
+    <span class="hint-dot"></span> Click anywhere in the sky to launch fireworks • Drag to rotate camera
+  </div>
+
+  <!-- Main Content Flow (Scrollytelling Layout) -->
+  <main id="main-content">
+    
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="section-panel hero-section" data-section="hero">
+      <div class="hero-content">
+        <div class="hero-badge animate-fade">
+          <span class="badge-pulse"></span>
+          <span>INDIAN OCEAN INTERNATIONAL CAMPUS • GRAND GALA</span>
+        </div>
+        
+        <!-- Tri-Color Identity Indicator (Requirement: Page in 3 Colours) -->
+        <div class="tri-color-badge animate-fade">
+          <span class="tri-color-dot dot-navy"></span><span>Royal Navy</span>
+          <span class="tri-color-sep">•</span>
+          <span class="tri-color-dot dot-cyan"></span><span>Electric Cyan</span>
+          <span class="tri-color-sep">•</span>
+          <span class="tri-color-dot dot-gold"></span><span>Prestige Gold</span>
+        </div>
+
+        <h1 class="hero-title animate-fade">
+          KALEIDOSCOPE <span class="gradient-text">2026</span>
+        </h1>
+        
+        <p class="hero-tagline animate-fade">
+          <em>L'Éclat de Maurice</em> — Where Academic Preeminence Meets Tropical Splendor. Join 3,000+ delegates on our island amphitheatre for two days of music, code, fashion, and fireworks.
+        </p>
+
+        <!-- Live Event Countdown -->
+        <div class="countdown-card glass-card animate-fade">
+          <div class="countdown-header">
+            <span class="countdown-pulse"></span>
+            <span>COUNTDOWN TO GALA COMMENCEMENT</span>
+          </div>
+          <div class="countdown-grid">
+            <div class="countdown-box">
+              <span id="cd-days" class="cd-num">00</span>
+              <span class="cd-label">DAYS</span>
+            </div>
+            <div class="countdown-colon">:</div>
+            <div class="countdown-box">
+              <span id="cd-hours" class="cd-num">00</span>
+              <span class="cd-label">HOURS</span>
+            </div>
+            <div class="countdown-colon">:</div>
+            <div class="countdown-box">
+              <span id="cd-minutes" class="cd-num">00</span>
+              <span class="cd-label">MINUTES</span>
+            </div>
+            <div class="countdown-colon">:</div>
+            <div class="countdown-box">
+              <span id="cd-seconds" class="cd-num">00</span>
+              <span class="cd-label">SECONDS</span>
+            </div>
+          </div>
+          <div class="countdown-footer">
+            <span>📍 Ocean Amphitheatre, Campus Pavilion • Pierrefonds, Quatre Bornes, Mauritius</span>
+          </div>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="stats-row glass-card animate-fade">
+          <div class="stat-item">
+            <span class="stat-val">3,000+</span>
+            <span class="stat-lbl">Global Attendees</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-val">40+</span>
+            <span class="stat-lbl">High-Octane Events</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-val">250+</span>
+            <span class="stat-lbl">Stage Artists</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-val">$50K+</span>
+            <span class="stat-lbl">Excellence Awards</span>
+          </div>
+        </div>
+
+        <!-- Hero Actions -->
+        <div class="hero-actions animate-fade">
+          <a href="#spectacle" class="btn-primary">
+            <span>Explore Lineup</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <button id="btn-hero-fireworks" class="btn-secondary">
+            <span>✨ Launch Island Pyro</span>
+          </button>
+          <a href="#pass-studio" class="btn-accent">
+            <span>Customize 3D Pass</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THE ODYSSEY (ABOUT & CAMPUS HERITAGE) -->
+    <section id="odyssey" class="section-panel" data-section="about">
+      <div class="content-container">
+        <div class="section-header">
+          <span class="section-eyebrow">OUR HERITAGE & SPIRIT</span>
+          <h2 class="section-title">The Island <span class="gradient-text">Odyssey</span></h2>
+          <p class="section-desc">
+            Nestled amid the volcanic topography and azure lagoons of Mauritius, VIT Mauritius stands as a beacon of world-class technical education, sustainable innovation, and global cultural unity.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="feature-card glass-card">
+            <div class="card-icon">🌊</div>
+            <h3>Tropical Tech Haven</h3>
+            <p>A carbon-neutral, ocean-front campus pioneering marine robotics, green energy, and cutting-edge artificial intelligence in the Southern Hemisphere.</p>
+          </div>
+
+          <div class="feature-card glass-card">
+            <div class="card-icon">🎭</div>
+            <h3>Multicultural Synthesis</h3>
+            <p>Annual Day celebrates our unique mosaic—uniting Indian heritage, Mauritian Creole Sega rhythms, and global student diaspora under one spotlight.</p>
+          </div>
+
+          <div class="feature-card glass-card">
+            <div class="card-icon">🚀</div>
+            <h3>Infinite Frontiers</h3>
+            <p>From hackathons addressing island sustainability to couture runways celebrating ocean biodiversity, every student finds their arena of triumph.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5 CAMPUS ARCHITECTURE & 3D BUILDING SHOWCASE -->
+    <section id="campus-block-section" class="section-panel" data-section="campus">
+      <div class="content-container">
+        <div class="section-header">
+          <span class="section-eyebrow">ARCHITECTURAL PREEMINENCE</span>
+          <h2 class="section-title">VIT Mauritius <span class="gradient-text">Campus Pavilion</span></h2>
+          <p class="section-desc">
+            Experience our iconic modern campus architecture rendered in real-time 3D: featuring the 3-storey geometric breeze-block (claustra) screen tower, vertical sunshade louvres, open tropical colonnade balconies, and courtyard palm gardens.
+          </p>
+        </div>
+
+        <div class="campus-showcase-layout glass-card">
+          <div class="campus-photo-wrapper">
+            <img src="/vit-mauritius-building.jpg" alt="Official VIT Mauritius Campus Building" class="campus-real-photo" />
+            <div class="photo-overlay-badge">
+              <span>📷 Official VIT Mauritius Campus Building</span>
+            </div>
+          </div>
+          <div class="campus-details-content">
+            <div class="campus-crest-mini">
+              <img src="/vit-mauritius-logo.jpg" alt="VIT Logo" class="campus-logo-thumb" />
+              <div>
+                <h4>VIT Mauritius International Campus</h4>
+                <p>Tropical Modern Architecture • Mauritius</p>
+              </div>
+            </div>
+            <ul class="campus-feature-list">
+              <li>
+                <strong>🏛️ Decorative Breeze-Block Tower:</strong> 3-tier claustra lattice panels designed for natural cross-ventilation and tropical light filtration.
+              </li>
+              <li>
+                <strong>☀️ Vertical Sunshade Louvres:</strong> Modern 14-blade architectural facade fins reducing solar thermal gain.
+              </li>
+              <li>
+                <strong>🌴 Open-Air Balconies & Colonnades:</strong> Interconnected courtyard walkways with steel safety railings and landscaped rock gardens.
+              </li>
+            </ul>
+            <div class="campus-actions">
+              <button id="btn-focus-3d-building" class="btn-primary">
+                <span>✨ Swoop 3D Camera to Campus Building</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SPECTACLE (FEATURED EVENTS & HEADLINERS) -->
+    <section id="spectacle" class="section-panel" data-section="events">
+      <div class="content-container">
+        <div class="section-header">
+          <span class="section-eyebrow">CURATED EXPERIENCES</span>
+          <h2 class="section-title">The <span class="gradient-text">Spectacle</span> Lineup</h2>
+          <p class="section-desc">
+            Electrifying stadium concerts, haute couture runway spectacles, robotics arenas, and folk symphonies designed for unforgettable memories.
+          </p>
+        </div>
+
+        <div class="events-grid" id="events-lineup-container">
+          <!-- Dynamically populated via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SCHEDULE & TIMELINE -->
+    <section id="schedule" class="section-panel" data-section="schedule">
+      <div class="content-container">
+        <div class="section-header">
+          <span class="section-eyebrow">TWO DAYS OF TRIUMPH</span>
+          <h2 class="section-title">Festival <span class="gradient-text">Timeline</span></h2>
+          <p class="section-desc">Plan your itinerary across the Ocean Amphitheatre, Campus Pavilion, and Lagoon Arena — Pierrefonds, Quatre Bornes, Mauritius.</p>
+        </div>
+
+        <!-- Day Switcher Tabs -->
+        <div class="tab-controls glass-card">
+          <button class="tab-btn active" data-day-index="0">
+            <span class="tab-day">DAY 01</span>
+            <span class="tab-date">Nov 27 • Renaissance of Waves & Codes</span>
+          </button>
+          <button class="tab-btn" data-day-index="1">
+            <span class="tab-day">DAY 02</span>
+            <span class="tab-date">Nov 28 • The Gala of Excellence & Stars</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-pills" id="schedule-filter-bar">
+          <button class="filter-pill active" data-cat="all">All Events</button>
+          <button class="filter-pill" data-cat="Music">🎸 Live Concerts</button>
+          <button class="filter-pill" data-cat="Dance">💃 Dance Festivals</button>
+          <button class="filter-pill" data-cat="Tech">💻 Tech & Innovation</button>
+          <button class="filter-pill" data-cat="Cultural">🎭 Cultural Dramatics</button>
+          <button class="filter-pill" data-cat="Ceremony">🎖️ Convocation & Awards</button>
+          <button class="filter-pill" data-cat="Carnival">🌴 Carnival & Street</button>
+        </div>
+
+        <!-- Timeline Flow Container -->
+        <div class="timeline-container" id="timeline-events-container">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LAUREATES & AWARDS (HALL OF FAME) -->
+    <section id="awards" class="section-panel" data-section="awards">
+      <div class="content-container">
+        <div class="section-header">
+          <span class="section-eyebrow">HONORING DISTINCTION & MERIT</span>
+          <h2 class="section-title">Hall of <span class="gradient-text">Laureates</span></h2>
+          <p class="section-desc">
+            Recognizing extraordinary student research, cultural mastery, and community leadership on the grand dais. Instituted under the patronage of Chancellor <strong>Dr. G. Viswanathan</strong>, Pro-Chancellor <strong>Dr. Sekar Viswanathan</strong>, and Pro-Chancellor <strong>Dr. Sandhya Pentareddy</strong>.
+          </p>
+          <div class="hec-accreditation-pill">
+            <span>🏛️ Official Engineering Degree Programs Accredited by Mauritius Higher Education Commission (HEC)</span>
+            <a href="https://www.vitmauritius.mu/" target="_blank" rel="noopener noreferrer" class="hec-link">
+              <span>Visit vitmauritius.mu</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="awards-grid" id="awards-container">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE 3D ISLAND MAP & ZONES -->
+    <section id="zones" class="section-panel" data-section="zones">
+      <div class="content-container">
+        <div class="section-header">
+          <span class="section-eyebrow">EXPLORE THE 3D CAMPUS ARENA</span>
+          <h2 class="section-title">Island <span class="gradient-text">Venues & Zones</span></h2>
+          <p class="section-desc">Click any zone below to guide the 3D camera to its location in real-time.</p>
+        </div>
+
+        <div class="zones-interactive-grid" id="zones-selector-container">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 3D HOLOGRAPHIC PASS STUDIO -->
+    <section id="pass-studio" class="section-panel pass-section" data-section="pass">
+      <div class="content-container">
+        <div class="section-header">
+          <span class="section-eyebrow">EXCLUSIVE DIGITAL CREDENTIAL</span>
+          <h2 class="section-title">3D Holographic <span class="gradient-text">Pass Studio</span></h2>
+          <p class="section-desc">Personalize your official VIT Mauritius Annual Day access badge. Move your cursor over the pass to inspect the holographic light foil, flip it in 3D, and download your credential.</p>
+        </div>
+
+        <div class="pass-studio-layout">
+          <!-- Customizer Controls -->
+          <div class="pass-controls-panel glass-card">
+            <h3>Badge Personalization</h3>
+            
+            <div class="form-group">
+              <label for="pass-name-input">Attendee Full Name</label>
+              <input type="text" id="pass-name-input" placeholder="e.g. Jean-Luc Ramgoolam" value="Alexandre Desmarais" />
+            </div>
+
+            <div class="form-group">
+              <label for="pass-reg-input">Registration / ID Number</label>
+              <input type="text" id="pass-reg-input" placeholder="e.g. 23BCS1088" value="23BCS0419" maxlength="12" />
+            </div>
+
+            <div class="form-group">
+              <label for="pass-school-select">Official Degree Program</label>
+              <select id="pass-school-select">
+                <option value="B.Eng. (Hons) Computer Engineering">B.Eng. (Hons) Computer Engineering</option>
+                <option value="B.Eng. (Hons) Computer Eng. (Data Science)">B.Eng. (Hons) Computer Eng. (Data Science)</option>
+                <option value="B.Eng. (Hons) Computer Eng. (AI & ML)">B.Eng. (Hons) Computer Eng. (AI & ML)</option>
+                <option value="B.Eng. (Hons) Civil Engineering">B.Eng. (Hons) Civil Engineering</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pass-tier-select">Access Pass Tier</label>
+              <select id="pass-tier-select">
+                <option value="VIP ALL-ACCESS PASS">🌟 VIP ALL-ACCESS PASS (All Venues & Pro-Nite Pit)</option>
+                <option value="DELEGATE STUDENT PASS">🎓 DELEGATE STUDENT PASS (General Admission)</option>
+                <option value="STAR PERFORMER PASS">🎭 STAR PERFORMER PASS (Backstage & Green Room)</option>
+                <option value="GUEST & ALUMNI PASS">🥂 GUEST & ALUMNI PASS (Ocean Lounge Access)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Holographic Foil Hue</label>
+              <div class="color-options">
+                <button class="pass-color-btn active" data-color="cyan" title="Cyan Cyber Shimmer"></button>
+                <button class="pass-color-btn" data-color="gold" title="Chancellor Gold Foil"></button>
+                <button class="pass-color-btn" data-color="magenta" title="Neon Magenta Glow"></button>
+              </div>
+            </div>
+
+            <div class="pass-actions">
+              <button id="pass-flip-btn" class="btn-secondary">
+                <span class="icon">🔄</span> Flip Badge (Terms & QR)
+              </button>
+              <button id="pass-download-btn" class="btn-primary">
+                <span class="icon">📥</span> Download Pass (PNG)
+              </button>
+            </div>
+          </div>
+
+          <!-- 3D Holographic Card Display -->
+          <div class="pass-display-area">
+            <div id="pass-3d-card" class="pass-3d-card" data-theme="cyan">
+              <div id="pass-3d-inner" class="pass-3d-inner">
+                
+                <!-- FRONT OF BADGE -->
+                <div class="pass-face pass-front">
+                  <!-- Lanyard Cutout -->
+                  <div class="pass-lanyard-hole"></div>
+
+                  <!-- Header -->
+                  <div class="badge-header">
+                    <div class="badge-crest-icon">
+                      <img src="/vit-mauritius-logo.jpg" alt="VIT Logo" class="badge-logo-img" />
+                    </div>
+                    <div class="badge-org">
+                      <span class="badge-inst">VIT MAURITIUS</span>
+                      <span class="badge-event">ANNUAL DAY • KALEIDOSCOPE '26</span>
+                    </div>
+                  </div>
+
+                  <!-- Tier Ribbon -->
+                  <div class="badge-tier" id="badge-display-tier">VIP ALL-ACCESS PASS</div>
+
+                  <!-- Holographic Foil Band -->
+                  <div class="badge-holo-band"></div>
+
+                  <!-- Photo / Avatar Circle -->
+                  <div class="badge-avatar-wrap">
+                    <div class="badge-avatar-circle" id="badge-avatar-initials">AD</div>
+                  </div>
+
+                  <!-- Attendee Details -->
+                  <div class="badge-info">
+                    <div class="badge-name" id="badge-display-name">Alexandre Desmarais</div>
+                    <div class="badge-reg" id="badge-display-reg">23BCS0419</div>
+                    <div class="badge-school" id="badge-display-school">School of Computer Science & Eng.</div>
+                  </div>
+
+                  <!-- QR Code & Security Strip -->
+                  <div class="badge-footer">
+                    <canvas id="badge-qr-canvas" width="80" height="80"></canvas>
+                    <div class="badge-security">
+                      <span class="badge-serial" id="badge-display-serial">VITM-26-894120</span>
+                      <span class="badge-auth">DIGITAL VERIFIED ENCRYPTED</span>
+                      <span class="badge-loc">INDIAN OCEAN CAMPUS</span>
+                    </div>
+                  </div>
+
+                  <!-- Holographic Glare Overlay -->
+                  <div class="badge-glare"></div>
+                </div>
+
+                <!-- BACK OF BADGE -->
+                <div class="pass-face pass-back">
+                  <div class="pass-lanyard-hole"></div>
+                  <div class="badge-header">
+                    <div class="badge-crest-icon">
+                      <img src="/vit-mauritius-logo.jpg" alt="VIT Logo" class="badge-logo-img" />
+                    </div>
+                    <div class="badge-org">
+                      <span class="badge-inst">VIT MAURITIUS GALA PASS</span>
+                      <span class="badge-event">TERMS & VENUE PROTOCOLS</span>
+                    </div>
+                  </div>
+
+                  <div class="back-body">
+                    <h4>Campus Guidelines:</h4>
+                    <ul>
+                      <li>Pass must be visibly displayed at all entry gates.</li>
+                      <li>Grants access to Ocean Stage, Cyber Dome & Pro-Nite.</li>
+                      <li>High-speed Campus Wi-Fi SSID: <strong>VITM-GALA26</strong> (Key: <em>Lumiere2026</em>).</li>
+                      <li>Free shuttle transit available between Grand Baie & Campus.</li>
+                      <li>Zero plastic zone: reusable ocean-safe water bottles provided.</li>
+                    </ul>
+
+                    <div class="back-contacts">
+                      <div>🚨 Campus Security: +230 401 2300</div>
+                      <div>🏥 First Aid & Wellness: Pavilion Wing B</div>
+                      <div>🌐 vitmauritius.ac.mu/annualday</div>
+                    </div>
+                  </div>
+
+                  <div class="badge-footer">
+                    <span class="badge-serial">NON-TRANSFERABLE OFFICIAL CREDENTIAL</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. STAR OF VIT MAURITIUS (STUDENT CHOICE POLL) -->
+    <section id="poll-section" class="section-panel" data-section="poll">
+      <div class="content-container">
+        <div class="section-header">
+          <span class="section-eyebrow">AUDIENCE CHOICE AWARDS</span>
+          <h2 class="section-title">Star of <span class="gradient-text">VIT Mauritius</span></h2>
+          <p class="section-desc">Cast your live vote for the showcase you are most eager to witness! Results update in real-time.</p>
+        </div>
+
+        <div class="poll-card glass-card">
+          <div class="poll-options" id="poll-options-container">
+            <button class="poll-btn" data-candidate="0">
+              <div class="poll-btn-info">
+                <span class="poll-name">🎸 Battle of the Bands: Oceanic Acoustics</span>
+                <span class="poll-pct" id="poll-pct-0">42%</span>
+              </div>
+              <div class="poll-bar"><div class="poll-fill" id="poll-fill-0" style="width: 42%"></div></div>
+            </button>
+
+            <button class="poll-btn" data-candidate="1">
+              <div class="poll-btn-info">
+                <span class="poll-name">💃 Sega-Bollywood Cultural Fusion</span>
+                <span class="poll-pct" id="poll-pct-1">31%</span>
+              </div>
+              <div class="poll-bar"><div class="poll-fill" id="poll-fill-1" style="width: 31%"></div></div>
+            </button>
+
+            <button class="poll-btn" data-candidate="2">
+              <div class="poll-btn-info">
+                <span class="poll-name">👗 Couture Tropicale Fashion Runway</span>
+                <span class="poll-pct" id="poll-pct-2">18%</span>
+              </div>
+              <div class="poll-bar"><div class="poll-fill" id="poll-fill-2" style="width: 18%"></div></div>
+            </button>
+
+            <button class="poll-btn" data-candidate="3">
+              <div class="poll-btn-info">
+                <span class="poll-name">🤖 HoloTech AI & Robotics Arena</span>
+                <span class="poll-pct" id="poll-pct-3">9%</span>
+              </div>
+              <div class="poll-bar"><div class="poll-fill" id="poll-fill-3" style="width: 9%"></div></div>
+            </button>
+          </div>
+          <div class="poll-note" id="poll-status-note">
+            ⚡ Tap an act to cast your student vote!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ & CAMPUS CONCIERGE -->
+    <section id="faq-section" class="section-panel" data-section="faq">
+      <div class="content-container">
+        <div class="section-header">
+          <span class="section-eyebrow">ATTENDEE CONCIERGE</span>
+          <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+          <p class="section-desc">Everything you need to know about attendance, logistics, food, and passes.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item glass-card" open>
+            <summary class="faq-summary">
+              <span>Where is the VIT Mauritius Annual Day hosted?</span>
+              <span class="faq-chevron">▾</span>
+            </summary>
+            <div class="faq-content">
+              The grand celebration takes place at the Ocean Amphitheatre and Cyber Dome situated on the VIT Mauritius International Campus in Mauritius. Shuttle buses run continuously from major island hubs including Port Louis, Grand Baie, and Curepipe.
+            </div>
+          </details>
+
+          <details class="faq-item glass-card">
+            <summary class="faq-summary">
+              <span>Who can attend the celebrations?</span>
+              <span class="faq-chevron">▾</span>
+            </summary>
+            <div class="faq-content">
+              All currently enrolled VIT Mauritius students, faculty, staff, alumni, and registered external delegates from partner universities and industry guests holding a digital or printed 3D Pass.
+            </div>
+          </details>
+
+          <details class="faq-item glass-card">
+            <summary class="faq-summary">
+              <span>What is the dress code for the Gala?</span>
+              <span class="faq-chevron">▾</span>
+            </summary>
+            <div class="faq-content">
+              Day 1 features Smart Island Casuals & Club Merch. Day 2 Gala Evening requires Formal Black Tie, Traditional Indian Formal, or Mauritian Island Elegance.
+            </div>
+          </details>
+
+          <details class="faq-item glass-card">
+            <summary class="faq-summary">
+              <span>What dining options will be available at Saveurs de Maurice?</span>
+              <span class="faq-chevron">▾</span>
+            </summary>
+            <div class="faq-content">
+              Over 20 artisan gourmet stalls offering Mauritian street delicacies (Dholl Puri, Gateaux Piments, Mine Frit), authentic Indian cuisine, continental fare, and fresh tropical fruit mocktail bars.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EVENT DETAILS MODAL (Modern dialog element per Modern Web Guidance) -->
+  <dialog id="event-dialog" class="event-modal" aria-labelledby="modal-event-title">
+    <div class="modal-card glass-card">
+      <button id="modal-close-btn" class="modal-close-btn" aria-label="Close dialog">✕</button>
+      <div class="modal-badge" id="modal-event-tag">TAG</div>
+      <h3 id="modal-event-title" class="modal-title">Event Title</h3>
+      <div class="modal-meta" id="modal-event-meta">Time • Location</div>
+      <p id="modal-event-desc" class="modal-desc">Description</p>
+      <div class="modal-extra" id="modal-event-speaker">Speaker / Artist</div>
+      <div class="modal-actions">
+        <button id="modal-calendar-btn" class="btn-primary">Add to Calendar</button>
+        <button id="modal-dismiss-btn" class="btn-secondary">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Global Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="brand-crest mini">
+          <img src="/vit-mauritius-logo.jpg" alt="VIT Logo" class="brand-logo-img" />
+        </div>
+        <div>
+          <h4>VIT MAURITIUS</h4>
+          <p>Pierrefonds, Quatre Bornes, Mauritius • Academic Excellence Accredited by HEC.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Back to Top</a>
+        <a href="#campus-block-section">3D Campus</a>
+        <a href="#spectacle">Concerts & Shows</a>
+        <a href="#schedule">Festival Timeline</a>
+        <a href="#awards">Hall of Laureates</a>
+        <a href="#pass-studio">Pass Generator</a>
+        <a href="https://www.vitmauritius.mu/" target="_blank" rel="noopener noreferrer" style="color: var(--color-gold); font-weight: 700;">vitmauritius.mu ↗</a>
+      </div>
+      <div class="footer-copy">
+        <p>© 2026 Vellore Institute of Technology (VIT Mauritius). All rights reserved.</p>
+        <p class="credits">Crafted with 3D WebGL, Three.js & modern web standards for Annual Day 2026.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
